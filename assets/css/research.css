@@ -58,6 +58,7 @@
 
 .research-content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 34px;
 }
 
@@ -89,7 +90,8 @@
   border-top: 1px solid var(--border);
 }
 
-.research-references ol {
+.research-references ol,
+.research-references ul {
   display: grid;
   gap: 12px;
   padding-left: 24px;
@@ -111,6 +113,111 @@
 .research-back {
   margin: 36px 0 0;
   font-weight: 600;
+}
+
+.research-content ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: flow;
+}
+
+.flow li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 14px;
+  counter-increment: flow;
+}
+
+.flow li::before {
+  content: counter(flow);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.flow li + li::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  width: 12px;
+  color: var(--muted);
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+.flow strong { font-size: 15px; }
+.flow span { color: var(--muted); }
+
+.flow-guard {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  font-size: 15px;
+}
+
+.table-scroll {
+  margin: 4px 0 16px;
+  overflow-x: auto;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.results-table caption {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: left;
+}
+
+.results-table th,
+.results-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.results-table td { white-space: nowrap; }
+
+.results-table thead th {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.results-table td { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+  .flow { grid-template-columns: 1fr; gap: 10px; }
+  .flow li + li::after {
+    content: "↓";
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }
 
 @media (max-width: 640px) {

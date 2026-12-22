@@ -114,9 +114,9 @@ h3 { font-size: 20px; }
   .hero-photo { width: 160px; order: -1; }
 }
 
-/* About */
-.about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
-.about-grid p { margin: 0 0 16px; }
+/* Experience, education and running */
+.section-card { max-width: 760px; }
+.outside p { max-width: 640px; margin: 0 0 20px; }
 .running-card {
   width: min(100%, 360px); margin: 0; padding: 14px;
   border: 1px solid var(--border); border-top: 3px solid #fc4c02; border-radius: var(--radius);
@@ -132,7 +132,6 @@ h3 { font-size: 20px; }
 }
 .running-card-embed { border-radius: 8px; background: #fff; }
 .strava-summary { display: block; max-width: 100%; margin-inline: auto; border: 0; }
-.about-cards { display: grid; align-content: start; gap: 16px; }
 .about-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 20px;
@@ -146,7 +145,6 @@ h3 { font-size: 20px; }
 .about-highlights { margin: 8px 0 0; padding-inline-start: 1.2em; color: var(--text); font-size: 15px; }
 .about-entries + .about-highlights { margin-top: 14px; }
 .about-highlights li + li { margin-top: 6px; }
-@media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; gap: 24px; } }
 
 /* Projects */
 .projects { display: grid; gap: 24px; }

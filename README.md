@@ -6,7 +6,7 @@ Scout, the meerkat in the bottom-right corner, is a small dependency-free widget
 
 The browser tab icon is a crop of Scout's idle frame. The homepage's [social preview image](assets/img/scout-share.jpg) uses his waving pose. Keep its Open Graph URL and dimensions in `index.html` in sync if you replace it.
 
-The About stack badges use local SVGs from [Devicon 2.18.0](https://github.com/devicons/devicon/tree/v2.18.0) ([MIT license](assets/img/stack/LICENSE)) and [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/tree/16.41.0) (Model Context Protocol, CC0). Brand marks belong to their respective owners.
+The Core stack badges use local SVGs from [Devicon 2.18.0](https://github.com/devicons/devicon/tree/v2.18.0) ([MIT license](assets/img/stack/LICENSE)) and [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/tree/16.41.0) (Model Context Protocol, CC0). Brand marks belong to their respective owners.
 
 ## Strava
 
