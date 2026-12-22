@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Sentence boundary detection illustration</title>
+  <rect x="1" y="1" width="118" height="118" rx="22" fill="#e8eefc"/>
+  <path d="M37 24h34l15 15v55H37z" fill="#fff" stroke="#2856d9" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M71 24v16h15" fill="none" stroke="#2856d9" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M47 52h28M47 65h28M47 78h17" fill="none" stroke="#2856d9" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="72" cy="78" r="8" fill="#f3a83b"/>
+</svg>
