@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intentional Forgetting in Human and Artificial Minds | Mir Raonaq</title>
+  <meta name="description" content="Mir Raonaq's literature review on why memories compete and how neural networks lose earlier skills as they learn new ones.">
+  <link rel="canonical" href="https://www.mirraonaq.com/research/intentional-forgetting.html">
+  <link rel="icon" href="../assets/img/scout-favicon.png" type="image/png" sizes="64x64">
+  <meta name="theme-color" content="#2856d9">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mir Raonaq">
+  <meta property="og:title" content="Intentional Forgetting in Human and Artificial Minds">
+  <meta property="og:description" content="Recalling one memory can make related memories harder to retrieve. What does that have in common with forgetting in neural networks?">
+  <meta property="og:url" content="https://www.mirraonaq.com/research/intentional-forgetting.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/research.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Mir Raonaq</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="../index.html#design">Research</a></li>
+          <li><a href="../index.html#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="research-page">
+    <article>
+      <header class="research-hero">
+        <p class="eyebrow">Cognitive science &middot; Literature review</p>
+        <h1>Intentional Forgetting as an Adaptive Cognitive Mechanism in Human and Artificial Minds</h1>
+        <p class="research-deck">Recalling one memory can make a competing memory harder to retrieve later. A neural network can lose some of what it learned earlier when it trains on a new task.</p>
+        <div class="research-meta">
+          <span>Georgia Institute of Technology</span>
+          <span>Introduction to Cognitive Science &middot; <time datetime="2026">2026</time></span>
+        </div>
+      </header>
+
+      <aside class="research-question" aria-label="Research question">
+        <p class="eyebrow">The question</p>
+        <p>When does forgetting help us learn? What can that tell us about how AI models handle new information?</p>
+      </aside>
+
+      <div class="research-content">
+        <section aria-labelledby="accessibility">
+          <h2 id="accessibility">When a memory is hard to retrieve</h2>
+          <p>If you park in the same lot every day, you might remember where you parked today and have trouble recalling yesterday's spot. The lot brings to mind several similar memories. <a href="#ref-3">Robert Bjork</a> distinguished how well you learned something from how easily you can recall it right now. <a href="#ref-4">John Wixted</a> reviewed how new memories can interfere with older ones.</p>
+        </section>
+
+        <section aria-labelledby="human">
+          <h2 id="human">Can we make ourselves forget?</h2>
+          <p><a href="#ref-5">Storm and Bjork</a> describe what happens when people practice recalling one memory and then have a harder time remembering related ones. Researchers call this retrieval-induced forgetting. Keeping competing memories out of the way can help a person recall what's relevant.</p>
+          <p>In studies reviewed by <a href="#ref-1">Anderson and Hanslmayr</a>, people who tried to stop an unwanted memory from coming to mind sometimes had a harder time recalling it later. <a href="#ref-6">Anderson and Hulbert</a> describe several ways that kind of control can work, including blocking the context that would normally bring a memory back. Researchers still disagree about how much forgetting comes from inhibition and how much comes from competition between memories.</p>
+        </section>
+
+        <section aria-labelledby="ai">
+          <h2 id="ai">How neural networks lose earlier skills</h2>
+          <p>When a neural network trains on a new task, the updates can change weights it relied on for an earlier task. A sharp drop in performance on earlier tasks is called catastrophic forgetting. <a href="#ref-7">Parisi and colleagues</a> review ways to keep those skills, such as mixing earlier examples into training or giving tasks separate representations.</p>
+          <p>Machine unlearning starts with a deliberate change. <a href="#ref-9">Golatkar and colleagues</a> tried to reduce the influence of specific training examples without retraining from scratch. <a href="#ref-10">Dimitriou and colleagues</a> studied edits aimed at specific concepts. Targeted edits are hard because related concepts can depend on many of the same weights.</p>
+        </section>
+
+        <section aria-labelledby="comparison">
+          <h2 id="comparison">Interference at recall and during training</h2>
+          <p>Interference is the link I found between the two fields. In people, the competition can happen at recall, when several memories come to mind from the same cue. In continual learning, it happens during training, when a new task changes weights an earlier task depends on. That difference helps explain why forgetting can make recall easier in one setting and make a model less useful in the other.</p>
+        </section>
+
+        <section aria-labelledby="limits">
+          <h2 id="limits">Scope of the review</h2>
+          <p>I compared existing studies for my cognitive science course. I did not run experiments to test the analogy or measure whether selective unlearning helps networks learn new tasks.</p>
+        </section>
+      </div>
+
+      <section class="research-references" aria-labelledby="references">
+        <h2 id="references">Selected references</h2>
+        <ol>
+          <li id="ref-1">Anderson, M. C., &amp; Hanslmayr, S. (2014). Neural mechanisms of motivated forgetting. <em>Trends in Cognitive Sciences, 18</em>(6), 279–292. <a href="https://doi.org/10.1016/j.tics.2014.03.002" target="_blank" rel="noopener">doi:10.1016/j.tics.2014.03.002</a></li>
+          <li id="ref-3">Bjork, R. A. (1994). A new theory of disuse and an old theory of stimulus fluctuation. In <em>From Learning Processes to Cognitive Processes</em> (pp. 35–67).</li>
+          <li id="ref-4">Wixted, J. T. (2004). The psychology and neuroscience of forgetting. <em>Annual Review of Psychology, 55</em>, 235–269. <a href="https://doi.org/10.1146/annurev.psych.55.090902.141555" target="_blank" rel="noopener">doi:10.1146/annurev.psych.55.090902.141555</a></li>
+          <li id="ref-5">Storm, B. C., &amp; Bjork, T. P. (2012). The consequences of forgetting. <em>Current Directions in Psychological Science, 21</em>(3), 161–165. <a href="https://doi.org/10.1177/0963721411418469" target="_blank" rel="noopener">doi:10.1177/0963721411418469</a></li>
+          <li id="ref-6">Anderson, M. C., &amp; Hulbert, J. C. (2021). Active forgetting: Adaptation of memory by prefrontal control. <em>Annual Review of Psychology, 72</em>, 1–36. <a href="https://doi.org/10.1146/annurev-psych-072720-094140" target="_blank" rel="noopener">doi:10.1146/annurev-psych-072720-094140</a></li>
+          <li id="ref-7">Parisi, G. I., et al. (2019). Continual lifelong learning with neural networks. <em>Neural Networks, 113</em>, 54–71. <a href="https://doi.org/10.1016/j.neunet.2019.01.012" target="_blank" rel="noopener">doi:10.1016/j.neunet.2019.01.012</a></li>
+          <li id="ref-9">Golatkar, A., Achille, A., &amp; Soatto, S. (2020). Eternal sunshine of the spotless net: Selective forgetting in deep networks. In <em>Proceedings of CVPR</em> (pp. 9301–9310). <a href="https://doi.org/10.1109/CVPR42600.2020.00932" target="_blank" rel="noopener">doi:10.1109/CVPR42600.2020.00932</a></li>
+          <li id="ref-10">Dimitriou, E., et al. (2024). Advances in model editing through neuron pruning hold promise for removing undesirable concepts from large language models. <em>Research Square</em> [preprint]. <a href="https://doi.org/10.21203/rs.3.rs-5208091/v1" target="_blank" rel="noopener">doi:10.21203/rs.3.rs-5208091/v1</a></li>
+        </ol>
+      </section>
+
+      <p class="research-back"><a href="../index.html#design">← Back to research projects</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; 2026 Mir Raonaq</span>
+      <span><a href="https://www.linkedin.com/in/mirraonaq/" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://github.com/MirRaonaq" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../assets/scout/scout.js" defer></script>
+</body>
+</html>
