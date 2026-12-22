@@ -22,10 +22,37 @@
       button{display:block;cursor:grab;border:0;padding:0;border-radius:16px;background:transparent center no-repeat;background-size:800% 1100%;width:min(var(--scout-size,112px),28vw);aspect-ratio:192/208;touch-action:none;user-select:none;-webkit-user-select:none}
       button.dragging{cursor:grabbing}
       button:focus-visible{outline:3px solid #19766b}
+      @media(max-width:640px){
+        :host{--scout-size:52px}
+        button{cursor:pointer;touch-action:manipulation;transition:width .2s ease}
+        button.expanded{--scout-size:96px}
+      }
+      @media(prefers-reduced-motion:reduce){button{transition:none}}
     </style><button type="button" aria-label="Play with Scout the meerkat. Drag to move."></button>`;
     const pet=root.querySelector('button');
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    const mobile=matchMedia('(max-width: 640px)');
     let timer, busy=false, drag=null, suppressClick=false, running='';
+    function updateMobileState(){
+      if(mobile.matches){
+        pet.setAttribute('aria-expanded',String(pet.classList.contains('expanded')));
+        pet.setAttribute('aria-label',pet.classList.contains('expanded')?'Hide Scout':'Show Scout');
+      }else{
+        pet.removeAttribute('aria-expanded');
+        pet.setAttribute('aria-label','Play with Scout the meerkat. Drag to move.');
+      }
+    }
+    function onMobileChange(){
+      pet.classList.remove('expanded');
+      if(mobile.matches){
+        host.style.removeProperty('left');
+        host.style.removeProperty('top');
+        host.style.removeProperty('right');
+        host.style.removeProperty('bottom');
+      }
+      updateMobileState();
+      play();
+    }
     function pose(row,col){
       pet.style.backgroundPosition=(col*100/7)+'% '+(row*10)+'%';
     }
@@ -49,7 +76,7 @@
     }
     function reset(){if(!busy) play('idle')}
     function look(e){
-      if(drag || busy || reduced.matches || e.pointerType==='touch') return;
+      if(mobile.matches || drag || busy || reduced.matches || e.pointerType==='touch') return;
       const b=pet.getBoundingClientRect();
       const x=e.clientX-b.left-b.width/2, y=e.clientY-b.top-b.height*.23;
       if(Math.hypot(x,y)<6) return;
@@ -71,7 +98,7 @@
       placeAt(b.left,b.top);
     }
     pet.addEventListener('pointerdown',e=>{
-      if(e.button!==0) return;
+      if(mobile.matches || e.button!==0) return;
       suppressClick=false;
       const b=pet.getBoundingClientRect();
       drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,lastX:e.clientX,offX:e.clientX-b.left,offY:e.clientY-b.top,moved:false};
@@ -101,8 +128,15 @@
     pet.addEventListener('pointercancel',endDrag);
     pet.addEventListener('click',()=>{
       if(suppressClick){suppressClick=false; return}
+      if(mobile.matches){
+        pet.classList.toggle('expanded');
+        updateMobileState();
+        play(pet.classList.contains('expanded')?'wave':'idle');
+        return;
+      }
       play('wave');
     });
+    mobile.addEventListener('change',onMobileChange);
     host.addEventListener('scout-play',e=>play(e.detail));
     const restart=()=>play();
     window.addEventListener('pointermove',look,{passive:true});
@@ -115,10 +149,12 @@
       window.removeEventListener('resize',keepInView);
       document.removeEventListener('visibilitychange',restart);
       reduced.removeEventListener('change',restart);
+      mobile.removeEventListener('change',onMobileChange);
       host.remove();
     });
     pet.style.backgroundImage='url("'+url+'")';
     document.body.append(host);
+    updateMobileState();
     play();
   }
   if(document.body) mount();
