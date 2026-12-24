@@ -1,0 +1,32 @@
+# Mir Raonaq
+
+> Cloud Solutions Architect at Microsoft and M.S. Computer Science student specializing in AI at Georgia Tech. I build AI apps and help teams run reliable systems on Azure.
+
+This file summarizes my public website for AI assistants. The homepage has the full details.
+
+- [Homepage](https://www.mirraonaq.com/): projects, experience, research, skills, certifications and running
+
+## Experience
+
+- Microsoft, Cloud Solutions Architect (2022 to present): built the data layer behind an AI reporting tool that helps prioritize customer service issues and became the foundation for many other reporting tools. Designed multi-region disaster recovery for mission-critical workloads.
+- Microsoft, Customer Engineer (2019 to 2022): designed Azure architectures for startups, wrote official Microsoft compute guidance for software companies (https://learn.microsoft.com/en-us/azure/well-architected/saas/compute; Well-Architected Framework Collaborator badge), delivered workshops on getting started with CI/CD in Azure DevOps, led a 3-month onboarding program that trained and mentored new college hires (Mentor Silver badge) and was named FY2022 Top Achiever.
+- Microsoft Certified: Azure Solutions Architect Expert and other Azure certifications. Microsoft badges: Well-Architected Framework Collaborator, Mentor Silver.
+
+## Projects
+
+- [PrayerTime](https://prayer.mirraonaq.com/): Prayer times by location plus a classroom tracker. Students log prayers and build streaks; teachers assign readings, track attendance, share reports with parents and read AI summaries of progress. Next.js, TypeScript, PostgreSQL, Firebase Auth, GitHub Copilot SDK.
+- [Food Basket](https://www.mirraonaq.com/FoodBasket.github.io/): Android app for giving away or claiming free food and household items. Take a photo and the app drafts the listing and suggests a category for review before posting. Java, Firebase, OpenAI API. Code: https://github.com/MirRaonaq/AndroidBots
+- [Local Transcribe case study](https://www.mirraonaq.com/projects/local-transcribe.html): Private meeting transcription and notes that run entirely on a laptop with Whisper and a local model through Ollama, with a launcher that blocks outside network connections. Python. Private repository.
+- [MoodPlayer](https://github.com/MirRaonaq/MoodPlayer): Built for friends and family on Apple Music who wanted Spotify-style features. Music by mood, AI music suggestions checked against the iTunes catalog, and a swipe-based library cleaner. Next.js, TypeScript, Gemini API, MusicKit. Private preview.
+
+## Research and design
+
+- [Interruption review for running apps](https://www.figma.com/proto/6Qlkg0CD4RqP7uu53axPPc?page-id=3%3A2&node-id=3-8&starting-point-node-id=3%3A8&scaling=scale-down): Figma prototype that lets runners review stops flagged after a run without changing the original activity.
+- [Finding products in unfamiliar grocery stores](https://www.figma.com/proto/f5FzcBK3c9H8r0NYBFFs0j?page-id=77%3A238&node-id=77-239&starting-point-node-id=77%3A239&scaling=scale-down): Survey of 25 shoppers, a usability review of a retail app's aisle map, and Figma prototypes for opening a store map from a QR code at the entrance or downloading it for weak signal.
+- [Sentence boundaries without punctuation](https://www.mirraonaq.com/SBD.github.io/): 2018 test of a rule-based sentence boundary tool on text with and without punctuation, revisited in 2026 alongside newer neural models. Data and code: https://github.com/MirRaonaq/SBD
+- [Intentional forgetting in human and artificial minds](https://www.mirraonaq.com/research/intentional-forgetting.html): Literature review of retrieval-induced forgetting, catastrophic forgetting and machine unlearning.
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/in/mirraonaq/)
+- [GitHub](https://github.com/MirRaonaq)

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Transcribe case study | Mir Raonaq</title>
+  <meta name="description" content="How Mir Raonaq built a private meeting transcriber that keeps audio, transcripts and notes on his laptop using Whisper and a local model, and what the latency measurements showed.">
+  <link rel="canonical" href="https://www.mirraonaq.com/projects/local-transcribe.html">
+  <link rel="icon" href="../assets/img/scout-favicon.png" type="image/png" sizes="64x64">
+  <meta name="theme-color" content="#2856d9">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mir Raonaq">
+  <meta property="og:title" content="Local Transcribe: private meeting transcription that stays on my laptop">
+  <meta property="og:description" content="Local speech-to-text, a small local model and a network guard. What worked, what was slow and what comes next.">
+  <meta property="og:url" content="https://www.mirraonaq.com/projects/local-transcribe.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/research.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Mir Raonaq</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="research-page">
+    <article>
+      <header class="research-hero">
+        <p class="eyebrow">Case study &middot; Prototype</p>
+        <h1>Local Transcribe</h1>
+        <p class="research-deck">A private meeting transcriber. It transcribes calls and drafts notes on my laptop, so audio, transcripts and notes never go to a cloud service.</p>
+        <div class="research-meta">
+          <span>Python &middot; Whisper &middot; Ollama</span>
+          <span><time datetime="2026">2026</time></span>
+          <span>Private repository</span>
+        </div>
+      </header>
+
+      <aside class="research-question" aria-label="Project question">
+        <p class="eyebrow">The question</p>
+        <p>Can a meeting transcriber respond quickly enough to help during a call while keeping every word on my own machine?</p>
+      </aside>
+
+      <div class="research-content">
+        <section aria-labelledby="problem">
+          <h2 id="problem">Why I built it</h2>
+          <p>I wanted help with notes and follow-up questions during consulting calls and group projects. Most meeting tools send the recording to a hosted service. The people on those calls didn't agree to have their words stored by a third party, so I looked for something I could run entirely on my own hardware.</p>
+          <p>I started from <a href="https://github.com/mojtaba217/MeetMinder" target="_blank" rel="noopener">MeetMinder</a>, an open-source assistant released under the Apache 2.0 license. It already transcribed audio with Whisper and could call Ollama. It could also send context to cloud providers, read the screen and clipboard, and save audio and transcripts. My version keeps the useful parts and makes local-only mode something the app checks before it starts.</p>
+        </section>
+
+        <section aria-labelledby="architecture">
+          <h2 id="architecture">How it works</h2>
+          <ol class="flow" aria-label="Local Transcribe data flow">
+            <li><strong>Audio capture</strong><span>Microphone and speaker audio, recorded only after I press start</span></li>
+            <li><strong>Whisper</strong><span>Speech-to-text on the laptop</span></li>
+            <li><strong>Transcript in memory</strong><span>Not written to disk</span></li>
+            <li><strong>Ollama</strong><span>Qwen 2.5 3B on 127.0.0.1:11434</span></li>
+            <li><strong>Overlay</strong><span>Summaries and suggested questions stream into a small window</span></li>
+          </ol>
+          <p class="flow-guard"><strong>Local-only launcher.</strong> Every step above runs inside a launcher that checks the configuration first and blocks outside network connections from the app.</p>
+        </section>
+
+        <section aria-labelledby="local">
+          <h2 id="local">Keeping it local</h2>
+          <p>The launcher refuses to start unless transcription uses local Whisper and the model is served by Ollama on the loopback address. It rejects cloud providers, model names that point to a hosted model, document ingestion, automatic recording and any setting that saves audio or transcripts.</p>
+          <p>Once the configuration passes, the launcher sets offline flags for the model libraries and installs a Python audit hook. The hook sees each socket lookup or connection and raises an error when the address isn't localhost. Screen capture, clipboard context and file logging are turned off.</p>
+          <p>The guard only covers the Python process. It isn't an operating system sandbox, and it doesn't control the Ollama server, which runs as a separate program. A firewall rule that blocks outbound traffic is the stronger protection, and I note that in the setup guide.</p>
+        </section>
+
+        <section aria-labelledby="results">
+          <h2 id="results">What I measured</h2>
+          <p>I tested on a Snapdragon X Elite laptop using short synthetic clips with no real meeting audio. The first setup ran PyTorch Whisper with the <code>base</code> model through x64 Python emulation. It took 23.4 seconds to transcribe a 6.6-second clip.</p>
+          <p>I then ran whisper.cpp as a native ARM64 server with the smaller <code>tiny.en</code> model:</p>
+          <div class="table-scroll">
+            <table class="results-table">
+              <caption>whisper.cpp <code>tiny.en</code> on synthetic clips</caption>
+              <thead>
+                <tr><th scope="col">Clip</th><th scope="col">Audio</th><th scope="col">Transcribed in</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Deployment</th><td>6.56 s</td><td>0.56 s</td></tr>
+                <tr><th scope="row">Negation</th><td>5.28 s</td><td>0.48 s</td></tr>
+                <tr><th scope="row">Question</th><td>1.91 s</td><td>0.46 s</td></tr>
+                <tr><th scope="row">Technical question</th><td>4.46 s</td><td>0.47 s</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>All four expected phrases came through. Because the models differ, this isn't a controlled speed comparison. Short answers from the local model took about 6 to 8 seconds, and a full request with more context took about 18 seconds.</p>
+        </section>
+
+        <section aria-labelledby="tradeoffs">
+          <h2 id="tradeoffs">Tradeoffs</h2>
+          <p>A 3-billion-parameter model fits on a laptop and keeps everything local, but it's slower and less capable than a hosted model. The smaller speech model made transcription fast enough to consider using during a call, though I haven't measured how much accuracy it gives up on real conversations.</p>
+          <p>The audit hook was quick to add and easy to test. I chose it over a full sandbox to keep setup simple, and I documented what it doesn't cover.</p>
+        </section>
+
+        <section aria-labelledby="next">
+          <h2 id="next">What's next</h2>
+          <p>My goal is an answer within one to three seconds after someone asks a question. I haven't reached it yet. The faster whisper.cpp server is benchmarked but not connected to the app, which still uses PyTorch Whisper.</p>
+          <ul>
+            <li>Connect the native speech server to the app's transcription pipeline.</li>
+            <li>Flush the last short sentence when someone stops talking. The current audio callbacks discard silence, which can drop it.</li>
+            <li>Keep the model loaded, shorten prompts and measure time to the first useful answer.</li>
+            <li>Test on a Windows machine with a GPU, using recorded calls where everyone has agreed to take part.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="research-references" aria-labelledby="credits">
+        <h2 id="credits">Built with</h2>
+        <ul>
+          <li><a href="https://github.com/mojtaba217/MeetMinder" target="_blank" rel="noopener">MeetMinder</a> by mojtaba217, the Apache 2.0 project this version is based on</li>
+          <li><a href="https://github.com/openai/whisper" target="_blank" rel="noopener">OpenAI Whisper</a> and <a href="https://github.com/ggerganov/whisper.cpp" target="_blank" rel="noopener">whisper.cpp</a> for speech-to-text</li>
+          <li><a href="https://ollama.com/" target="_blank" rel="noopener">Ollama</a> with Qwen 2.5 3B for local answers</li>
+        </ul>
+      </section>
+
+      <p class="research-back"><a href="../index.html#projects">← Back to projects</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; 2026 Mir Raonaq</span>
+      <span><a href="https://www.linkedin.com/in/mirraonaq/" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://github.com/MirRaonaq" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../assets/scout/scout.js" defer></script>
+</body>
+</html>

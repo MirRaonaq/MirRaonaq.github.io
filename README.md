@@ -2,7 +2,7 @@
 
 Personal website
 
-Scout, the meerkat in the bottom-right corner, is a small dependency-free widget in [assets/scout](assets/scout). It follows the cursor, waves when clicked, runs while you drag it to a new spot, and stays still when reduced motion is enabled.
+Scout, the meerkat in the bottom-right corner, is a small dependency-free widget in [assets/scout](assets/scout). Click or tap him to open a guide to the Local Transcribe case study and design research, or pick **Surprise me** to jump to a featured project or research card. The guide closes when you select a destination, press Escape, or interact outside it. Scout rests in a still pose, responds to the cursor and dragging on desktop, and stays still when reduced motion is enabled.
 
 The browser tab icon is a crop of Scout's idle frame. The homepage's [social preview image](assets/img/scout-share.jpg) uses his waving pose. Keep its Open Graph URL and dimensions in `index.html` in sync if you replace it.
 

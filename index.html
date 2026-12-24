@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mir Raonaq | Cloud Solutions Architect &amp; Applied AI</title>
-  <meta name="description" content="Mir Raonaq helps teams build and run apps on Azure at Microsoft and studies AI at Georgia Tech.">
+  <meta name="description" content="Mir Raonaq builds AI apps and helps teams run reliable systems on Azure. Cloud Solutions Architect at Microsoft and M.S. student in AI at Georgia Tech.">
   <link rel="canonical" href="https://www.mirraonaq.com/">
   <link rel="icon" href="assets/img/scout-favicon.png" type="image/png" sizes="64x64">
   <meta name="theme-color" content="#2856d9">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mir Raonaq">
   <meta property="og:title" content="Mir Raonaq | Cloud Solutions Architect & Applied AI">
-  <meta property="og:description" content="I help teams build on Azure at Microsoft. Here's what I'm building and researching outside work.">
+  <meta property="og:description" content="I build AI apps and help teams run reliable systems on Azure. Here's what I'm building and researching.">
   <meta property="og:url" content="https://www.mirraonaq.com/">
   <meta property="og:image" content="https://www.mirraonaq.com/assets/img/scout-share.jpg">
   <meta property="og:image:width" content="1200">
@@ -47,9 +47,11 @@
       <nav class="site-nav" aria-label="Primary">
         <ul>
           <li><a href="#projects">Projects</a></li>
-          <li class="hide-sm"><a href="#experience">Experience</a></li>
-          <li><a href="#design">Design</a></li>
-          <li class="hide-sm"><a href="#certifications">Certifications</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#design">Research</a></li>
+          <li><a href="#stack">Skills</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#outside">Running</a></li>
         </ul>
       </nav>
     </div>
@@ -86,7 +88,7 @@
           <article class="project">
             <img class="project-icon" src="assets/img/prayertime.png" width="120" height="120" alt="PrayerTime logo" loading="lazy">
             <div>
-              <h3>PrayerTime</h3>
+              <h3 id="prayertime" tabindex="-1">PrayerTime</h3>
               <p>I started PrayerTime to show prayer times based on location and later added a classroom tracker. Students log their prayers and build streaks. Teachers can check the class roster and read AI summaries of each student's progress. They can also assign readings, track attendance, and share reports with parents.</p>
               <ul class="tags" aria-label="Stack">
                 <li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Firebase Auth</li><li>GitHub Copilot SDK</li>
@@ -113,15 +115,16 @@
           </article>
 
           <article class="project">
-            <img class="project-icon" src="assets/img/meeting-copilot.png" width="120" height="120" alt="Meeting Copilot logo" loading="lazy">
+            <img class="project-icon" src="assets/img/local-transcribe.png" width="120" height="120" alt="Local Transcribe logo" loading="lazy">
             <div>
-              <h3>Meeting Copilot</h3>
-              <p>I'm building Meeting Copilot to transcribe and summarize consulting calls and group meetings. In local-only mode, meeting data stays on my computer.</p>
+              <h3>Local Transcribe</h3>
+              <p>Local Transcribe records, transcribes and summarizes meetings entirely on my laptop. I built it for consulting calls and group projects where I don't want other people's words sent to a cloud service.</p>
+              <p>Whisper handles speech-to-text and a local model through Ollama drafts the notes. The app refuses to start unless every setting is local, and it blocks outside network connections while it runs.</p>
               <ul class="tags" aria-label="Stack">
                 <li>Python</li><li>Whisper</li><li>Ollama</li>
               </ul>
               <div class="links">
-                <a href="projects/meeting-copilot.html">Read the case study</a>
+                <a href="projects/local-transcribe.html">Read the case study</a>
                 <span class="note">Private repository</span>
               </div>
             </div>
@@ -130,11 +133,12 @@
           <article class="project">
             <img class="project-icon" src="assets/img/moodplayer.svg" width="120" height="120" alt="" loading="lazy">
             <div>
-              <h3>MoodPlayer</h3>
-              <p>I rebuilt my 2018 iOS app for the web. Pick a mood or describe how you're feeling to preview songs from the Apple Music catalog. You can open a song in Apple Music to keep listening.</p>
-              <p>MoodPlayer now includes Music Suggestions. Enter songs or artists you like to get new music picks with a reason for each. Suggestions are checked against the iTunes catalog before they're shown.</p>
+              <h3 id="moodplayer" tabindex="-1">MoodPlayer</h3>
+              <p>Friends and family on Apple Music kept telling me they missed things their Spotify friends had, like finding music for a mood and getting fresh suggestions. Apple's closed ecosystem leaves little room to add those features, so I rebuilt my 2018 iOS app for the web to work alongside Apple Music.</p>
+              <p>Pick a mood or describe how you're feeling to preview songs from the Apple Music catalog. Music Suggestions takes songs or artists you like and recommends new music with a reason for each pick. Suggestions are checked against the iTunes catalog before they're shown, and any song opens in Apple Music so you can keep listening.</p>
+                            <p>A library cleaner lets you swipe through your saved songs to keep or flag each one. Apple's API can't delete songs from a library, so MoodPlayer collects the flagged songs in a playlist you can clear out in the Music app.</p>
               <ul class="tags" aria-label="Stack">
-                <li>Next.js</li><li>TypeScript</li><li>Gemini API</li><li>iTunes Search API</li>
+                              <li>Next.js</li><li>TypeScript</li><li>Gemini API</li><li>MusicKit</li><li>iTunes Search API</li>
               </ul>
               <div class="links">
                 <a href="https://moodplayer-woad.vercel.app/" target="_blank" rel="noopener">Private preview</a>
@@ -157,9 +161,10 @@
               <dd><time datetime="2022">2022</time> &ndash; present</dd>
               <dd>
                 <ul class="about-highlights">
-                  <li>Build data platforms and AI tools that help teams prioritize service issues.</li>
-                  <li>Work with customers and engineering teams during cloud incidents to understand the impact and share updates.</li>
-                  <li>Help customers design Azure systems that can recover in case of an outage.</li>
+                  <li>Built the data layer behind an AI reporting tool that helps prioritize customer service issues. It became the foundation for many other reporting tools.</li>
+                  <li>Designed multi-region disaster recovery for mission-critical customer workloads that recovers from a regional outage within minutes.</li>
+                  <li>Led investigations into recurring reliability issues with Azure product engineering and agreed on timelines for fixes.</li>
+                  <li>Work with customers and engineering teams during major cloud incidents to explain the impact and keep everyone updated.</li>
                 </ul>
               </dd>
             </div>
@@ -171,14 +176,16 @@
           <ul class="about-highlights">
             <li>Named <strong>FY2022 Top Achiever</strong>.</li>
             <li>Designed Azure architectures for 150+ startups a year, with each engagement growing their Azure usage 15&ndash;25%.</li>
-            <li>Earned the Well-Architected Framework Collaborator badge for writing official Microsoft compute guidance for software companies.</li>
+            <li>Earned the <a href="https://www.credly.com/badges/58330dc8-8a13-4fec-bd92-bc6321cfb763/public_url" target="_blank" rel="noopener">Well-Architected Framework Collaborator badge</a> for writing official Microsoft <a href="https://learn.microsoft.com/en-us/azure/well-architected/saas/compute" target="_blank" rel="noopener">compute guidance for software companies</a>.</li>
+            <li>Delivered workshops that helped customers get started with CI/CD in Azure DevOps.</li>
+            <li>Led a 3-month onboarding program for a group of new college hires. I trained them in Azure and Azure DevOps, coached them through their first customer workshops and mentored them along the way, earning the <a href="https://www.credly.com/badges/f4379d2f-9c42-4658-b724-ebe7dee2f294/public_url" target="_blank" rel="noopener">Mentor Silver badge</a>.</li>
             <li>Ran Azure training sessions for 50 Microsoft specialists.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section id="design">
+    <section id="design" tabindex="-1">
       <div class="container">
         <p class="eyebrow">Product design &amp; research</p>
         <h2>Research projects</h2>
@@ -187,7 +194,7 @@
           <article class="project">
             <img class="project-icon" src="assets/img/hci-strava.png" width="120" height="120" alt="Prototype screen showing a flagged street-crossing stop with interval evidence" loading="lazy">
             <div>
-              <h3>Interruption review for running apps</h3>
+              <h3 id="running-apps" tabindex="-1">Interruption review for running apps</h3>
               <p class="note"><time datetime="2026">2026</time></p>
               <p>Runners in my club told me about fumbling for the pause button at crosswalks and losing trust in their pace data. I reviewed how Strava handles pauses and compared three rough designs before building an eight-screen prototype.</p>
               <p>In my prototype, runners review flagged stops after the run. They can see why a stop was flagged and how excluding it would change their pace. The original activity stays intact.</p>
@@ -236,7 +243,7 @@
           <article class="project">
             <img class="project-icon" src="assets/img/forgetting.svg" width="120" height="120" alt="" loading="lazy">
             <div>
-              <h3>Intentional forgetting in human and artificial minds</h3>
+              <h3 id="intentional-forgetting" tabindex="-1">Intentional forgetting in human and artificial minds</h3>
               <p class="note"><time datetime="2026">2026</time></p>
               <p>Recalling one memory can make a related memory harder to retrieve later. A neural network can also lose an old skill as it learns a new one. I reviewed how these forms of forgetting happen and how researchers try to get a model to forget specific training examples.</p>
               <ul class="tags" aria-label="Methods">
@@ -309,6 +316,7 @@
               <li><img class="stack-dark-mark" src="assets/img/stack/nextjs-original.svg" alt="" width="16" height="16">Next.js</li>
               <li><img src="assets/img/stack/nodejs-original.svg" alt="" width="16" height="16">Node.js</li>
               <li><img src="assets/img/stack/postgresql-original.svg" alt="" width="16" height="16">PostgreSQL</li>
+              <li><img src="assets/img/stack/supabase-original.svg" alt="" width="16" height="16">Supabase</li>
               <li><img src="assets/img/stack/redis-original.svg" alt="" width="16" height="16">Redis</li>
               <li><img src="assets/img/stack/firebase-original.svg" alt="" width="16" height="16">Firebase</li>
             </ul>
@@ -322,10 +330,18 @@
               <li><img src="assets/img/stack/azuredevops-original.svg" alt="" width="16" height="16">Azure DevOps</li>
               <li><img class="stack-dark-mark" src="assets/img/stack/amazonwebservices-original.svg" alt="" width="16" height="16">AWS</li>
               <li><img src="assets/img/stack/googlecloud-original.svg" alt="" width="16" height="16">GCP</li>
+              <li><img class="stack-dark-mark" src="assets/img/stack/vercel-original.svg" alt="" width="16" height="16">Vercel</li>
               <li><img src="assets/img/stack/terraform-original.svg" alt="" width="16" height="16">Terraform</li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.5 2.5c-2 0-2 1.5-2 3S2 8 2 8s1.5 0 1.5 2.5 0 3 2 3M10.5 2.5c2 0 2 1.5 2 3S14 8 14 8s-1.5 0-1.5 2.5 0 3-2 3"/></svg>Bicep</li>
               <li><img src="assets/img/stack/docker-original.svg" alt="" width="16" height="16">Docker</li>
               <li><img src="assets/img/stack/kubernetes-original.svg" alt="" width="16" height="16">Kubernetes</li>
+            </ul>
+          </div>
+          <div>
+            <h4 id="stack-design">Design &amp; diagramming</h4>
+            <ul class="tags stack-tags" role="list" aria-labelledby="stack-design">
+              <li><img src="assets/img/stack/figma-original.svg" alt="" width="16" height="16">Figma</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="2" width="5" height="4" rx="1"/><rect x="9.5" y="10" width="5" height="4" rx="1"/><path d="M4 6v6h5.5"/></svg>Visio</li>
             </ul>
           </div>
         </div>
@@ -335,7 +351,7 @@
     <section id="certifications">
       <div class="container">
         <p class="eyebrow">Certifications</p>
-        <h2>Microsoft certified</h2>
+        <h2>Microsoft certifications and badges</h2>
         <ul class="badges">
           <li><a href="https://learn.microsoft.com/api/credentials/share/en-us/MirRaonaq-0818/93DA2C90AE3B44E4?sharingId=84AC31F13FD7C570" target="_blank" rel="noopener"><img src="assets/img/badge-azure-solutions-architect-expert.png" width="84" height="84" alt="" loading="lazy">Azure Solutions Architect Expert</a></li>
           <li><a href="https://learn.microsoft.com/api/credentials/share/en-us/MirRaonaq-0818/C3EE4A27C41048E8?sharingId=84AC31F13FD7C570" target="_blank" rel="noopener"><img src="assets/img/badge-cert-expert-devops-engineer.png" width="84" height="84" alt="" loading="lazy">DevOps Engineer Expert</a></li>
@@ -344,6 +360,8 @@
           <li><a href="https://learn.microsoft.com/api/credentials/share/en-us/MirRaonaq-0818/199C4831EDC2DF56?sharingId=84AC31F13FD7C570" target="_blank" rel="noopener"><img src="assets/img/badge-azure-administrator-associate.png" width="84" height="84" alt="" loading="lazy">Azure Administrator Associate</a></li>
           <li><span class="badge"><img src="assets/img/badge-azure-ai.png" width="84" height="84" alt="" loading="lazy">Azure AI Fundamentals</span></li>
           <li><a href="https://www.credly.com/badges/a9c308ea-b3cc-4083-adb8-4f3cbde5a9a2/public_url" target="_blank" rel="noopener"><img src="assets/img/badge-azure-fundamentals.png" width="84" height="84" alt="" loading="lazy">Azure Fundamentals</a></li>
+          <li><a href="https://www.credly.com/badges/58330dc8-8a13-4fec-bd92-bc6321cfb763/public_url" target="_blank" rel="noopener"><img src="assets/img/badge-waf-collaborator.png" width="84" height="84" alt="" loading="lazy">Well-Architected Framework Collaborator</a></li>
+                    <li><a href="https://www.credly.com/badges/f4379d2f-9c42-4658-b724-ebe7dee2f294/public_url" target="_blank" rel="noopener"><img src="assets/img/badge-mentor-silver.png" width="84" height="84" alt="" loading="lazy">Mentor Silver</a></li>
         </ul>
       </div>
     </section>
