@@ -8,6 +8,10 @@ The browser tab icon is a crop of Scout's idle frame. The homepage's [social pre
 
 The Core stack badges use local SVGs from [Devicon 2.18.0](https://github.com/devicons/devicon/tree/v2.18.0) ([MIT license](assets/img/stack/LICENSE)) and [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/tree/16.41.0) (Model Context Protocol, CC0). Brand marks belong to their respective owners.
 
-## Strava
+## Running chart
 
-**Outside of tech** uses Strava's official weekly summary embed. To replace it, generate a new weekly summary under **Share your Activities** using [Strava's embed instructions](https://support.strava.com/en-us/articles/15402053-sharing-your-activities-and-routes-with-a-strava-embed). Check what the embed shares before publishing; profile embeds can include follower-only activities. No Strava API credentials are needed.
+The homepage shows 365 days of manually published running totals. It doesn't connect to Strava or require credentials.
+
+To update it, edit [`assets/data/running.json`](assets/data/running.json). Set `through` to the last date covered by your log (`YYYY-MM-DD`). Under `days`, add an entry like `"2026-07-12": {"miles": 4.2, "runs": 1}` for each date you want to include, using the total miles and number of runs for that day. Unlisted dates in the window display as zero. Leave `through` as `null` until you have totals to publish.
+
+Publish only dates and totals you're comfortable making public. Don't add activity names, routes, or locations. Remove entries outside the 365-day window and merge the file update into `master` to publish it. The chart doesn't update automatically.
