@@ -388,12 +388,21 @@
         <p>I run with a local club and loved ones. Conversations with other runners about stopping at crosswalks led to my <a href="#design">Strava design project</a>.</p>
         <figure class="running-card">
           <figcaption class="running-card-header">
-            <span>Running this week</span>
-            <span class="running-card-source">Strava</span>
+            Running over the past year
           </figcaption>
-          <div class="running-card-embed">
-            <iframe class="strava-summary" title="Mir Raonaq's weekly running summary on Strava" src="https://www.strava.com/athletes/139062249/activity-summary/8c8c2be4c8e82d7e2eaefeabfea8593e256777e5" width="300" height="160" loading="lazy"></iframe>
+          <div id="running-chart" class="running-chart">
+            Enable JavaScript to view the running chart.
           </div>
+          <p id="running-summary" class="running-summary" aria-live="polite"></p>
+          <ul id="running-legend" class="running-legend" aria-label="Running distance legend" hidden>
+            <li>Less</li>
+            <li><span class="running-day" data-level="0" aria-hidden="true"></span></li>
+            <li><span class="running-day" data-level="1" aria-hidden="true"></span></li>
+            <li><span class="running-day" data-level="2" aria-hidden="true"></span></li>
+            <li><span class="running-day" data-level="3" aria-hidden="true"></span></li>
+            <li><span class="running-day" data-level="4" aria-hidden="true"></span></li>
+            <li>More</li>
+          </ul>
         </figure>
       </div>
     </section>
@@ -406,5 +415,6 @@
     </div>
   </footer>
   <script src="assets/scout/scout.js" defer></script>
+  <script src="assets/js/running-chart.js" defer></script>
 </body>
 </html>
