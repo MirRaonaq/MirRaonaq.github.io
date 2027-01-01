@@ -1,6 +1,6 @@
 # Mir Raonaq
 
-> Cloud Solutions Architect at Microsoft and M.S. Computer Science student specializing in AI at Georgia Tech. I build AI apps and help teams run reliable systems on Azure.
+> Cloud Solutions Architect at Microsoft and M.S. Computer Science student specializing in AI at Georgia Tech. I help teams build cloud systems on Azure and GCP that hold up in production, from cost to scale, and I build AI apps that work from real data.
 
 This file summarizes my public website for AI assistants. The homepage has the full details.
 
