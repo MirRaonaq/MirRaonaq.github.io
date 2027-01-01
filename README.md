@@ -18,6 +18,6 @@ Publish only dates and totals you're comfortable making public. Don't add activi
 
 ## Website analytics
 
-The public content pages on `https://www.mirraonaq.com` use the shared [GA4 loader](assets/js/analytics.js). It loads the Google tag only after a visitor chooses **Allow analytics** in the footer. That choice is stored in the browser; **Turn off analytics** revokes it and removes the site's Analytics cookies. The old Meeting Copilot URL just redirects and does not record an extra view. New content pages should include the same footer controls and shared script.
+The homepage and project and research content pages on `https://www.mirraonaq.com` use the shared [GA4 loader](assets/js/analytics.js). It loads the Google tag only after a visitor chooses **Allow analytics** in the footer. That choice is stored in the browser; **Turn off analytics** revokes it and removes the site's Analytics cookies. The [Privacy page](privacy.html) and the old Meeting Copilot redirect never load Analytics. New content pages should include the same footer controls, Privacy link, and shared script.
 
 Keep enhanced measurement, Google signals, and advertising integrations off in the GA4 property. To compare visits by US state, use a GA4 exploration with **Region** as the row dimension, **Sessions** as the metric, and **Country** filtered to **United States**. The report represents opted-in traffic, not all visitors. After publishing, opt in on the production site and confirm a visit appears in GA4 Realtime.
