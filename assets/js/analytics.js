@@ -3,11 +3,13 @@
 
   const measurementId = 'G-1JG68N37HD';
   const preferenceKey = 'site-analytics';
+  const optedOutValue = 'opted-out';
   const disableKey = `ga-disable-${measurementId}`;
-  const measurePage = document.currentScript.hasAttribute('data-analytics-measure');
+  const measurePage = location.pathname === '/' || location.pathname === '/index.html';
+  const browserSignal = navigator.globalPrivacyControl === true
+    || navigator.doNotTrack === '1' || window.doNotTrack === '1';
   const button = document.querySelector('[data-analytics-toggle]');
   const status = document.querySelector('[data-analytics-status]');
-  let enabled = false;
   let started = false;
   let storage;
 
@@ -20,12 +22,18 @@
     }
 
     gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      region: ['US']
+    });
+    gtag('consent', 'default', {
       analytics_storage: 'denied',
       ad_storage: 'denied',
       ad_user_data: 'denied',
       ad_personalization: 'denied'
     });
-    gtag('consent', 'update', { analytics_storage: 'granted' });
     gtag('js', new Date());
     gtag('config', measurementId, {
       allow_google_signals: false,
@@ -44,53 +52,65 @@
     document.head.append(tag);
   }
 
-  function setAnalytics(allow) {
-    window[disableKey] = !allow;
-    if (button) button.textContent = allow ? 'Turn off analytics' : 'Allow analytics';
-    if (allow && measurePage) {
-      startAnalytics();
-    } else if (!allow && enabled) {
-      for (const name of ['_ga', `_ga_${measurementId.slice(2)}`]) {
-        document.cookie = `${name}=; Max-Age=0; Path=/; Domain=${location.hostname}; Secure`;
-      }
+  function clearCookies() {
+    for (const name of ['_ga', `_ga_${measurementId.slice(2)}`]) {
+      document.cookie = `${name}=; Max-Age=0; Path=/; Domain=${location.hostname}; Secure`;
     }
-    enabled = allow;
   }
 
-  let allowed;
+  function apply(optedOut) {
+    const blocked = optedOut || browserSignal;
+    window[disableKey] = blocked;
+    if (blocked) clearCookies();
+    else if (measurePage) startAnalytics();
+    if (!button || !status) return;
+    if (browserSignal) {
+      button.hidden = true;
+      status.textContent = 'Analytics is off because your browser sends a Global Privacy Control or Do Not Track signal.';
+      return;
+    }
+    button.hidden = false;
+    button.textContent = optedOut ? 'Turn analytics back on' : 'Turn off analytics';
+    status.textContent = optedOut ? 'Analytics is off in this browser.' : 'Analytics is on for the homepage.';
+  }
+
+  let optedOut;
   try {
     storage = window.localStorage;
-    allowed = storage.getItem(preferenceKey) === 'allowed';
+    optedOut = storage.getItem(preferenceKey) === optedOutValue;
   } catch (error) {
-    if (status) status.textContent = 'Analytics is off because this browser could not read your preference.';
     console.warn('Could not read the analytics preference.', error);
+    window[disableKey] = true;
+    if (status) status.textContent = 'Analytics is off because this browser could not read your preference.';
     return;
   }
 
-  setAnalytics(allowed);
+  apply(optedOut);
+
   window.addEventListener('storage', (event) => {
     if (event.storageArea !== storage || (event.key !== preferenceKey && event.key !== null)) return;
-    const allow = event.newValue === 'allowed';
-    setAnalytics(allow);
-    if (status) status.textContent = allow ? 'Analytics is on for content pages.' : 'Analytics is off.';
+    optedOut = event.newValue === optedOutValue;
+    apply(optedOut);
   });
 
   if (!button || !status) return;
-  button.hidden = false;
   button.addEventListener('click', () => {
-    const allow = !enabled;
+    const next = !optedOut;
     try {
-      if (allow) storage.setItem(preferenceKey, 'allowed');
+      if (next) storage.setItem(preferenceKey, optedOutValue);
       else storage.removeItem(preferenceKey);
     } catch (error) {
-      if (!allow) setAnalytics(false);
-      status.textContent = allow
-        ? 'Analytics is off because this browser could not save your preference.'
-        : 'Your preference could not be cleared. Clear this site data in your browser to turn off analytics.';
       console.warn('Could not save the analytics preference.', error);
+      if (next) {
+        window[disableKey] = true;
+        clearCookies();
+        status.textContent = 'Analytics is off for now, but this browser could not save your choice.';
+      } else {
+        status.textContent = 'Could not save your choice. Analytics is still off.';
+      }
       return;
     }
-    setAnalytics(allow);
-    status.textContent = allow ? 'Analytics is on for content pages.' : 'Analytics is off.';
+    optedOut = next;
+    apply(optedOut);
   });
 })();
