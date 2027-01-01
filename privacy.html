@@ -24,7 +24,11 @@
         <h1>Privacy</h1>
         <p>This site uses Google Analytics to understand how often its pages are visited and which regions visits come from. Analytics is optional and is not used for advertising.</p>
         <p>If you choose <strong>Allow analytics</strong>, Google Analytics sets cookies and Google processes information about your page views and sessions. Google uses your IP address to estimate your general location, such as your state. Read <a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer">how Google processes data from sites that use its services</a>.</p>
-        <p>Your opt-in choice is saved in this site's local browser storage. You can withdraw it with <strong>Turn off analytics</strong> in the <a href="index.html#analytics">homepage footer</a> or in the footer of any project or research page that uses analytics. This stops analytics in that browser and removes the site's Analytics cookies. This Privacy page does not load Google Analytics, even if you have opted in elsewhere on the site.</p>
+        <p>Your opt-in choice is saved in this site's local browser storage. You can withdraw it here with <strong>Turn off analytics</strong>. This stops analytics in this browser and removes the site's Analytics cookies. This Privacy page does not load Google Analytics, even when analytics is enabled for content pages.</p>
+        <div class="analytics-preferences">
+          <button type="button" class="btn" data-analytics-toggle hidden>Allow analytics</button>
+          <span role="status" data-analytics-status></span>
+        </div>
         <p>For privacy questions, <a href="https://www.linkedin.com/in/mirraonaq/">contact me on LinkedIn</a>.</p>
       </div>
     </section>
@@ -36,5 +40,6 @@
       <a href="index.html">Home</a>
     </div>
   </footer>
+  <script src="assets/js/analytics.js" defer></script>
 </body>
 </html>
