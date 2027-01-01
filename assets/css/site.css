@@ -237,3 +237,4 @@ h2 + .projects { margin-top: 28px; }
 /* Footer */
 .site-footer { border-top: 1px solid var(--border); padding: 40px 0; color: var(--muted); font-size: 15px; }
 .site-footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+.analytics-preferences button[hidden] { display: none; }
