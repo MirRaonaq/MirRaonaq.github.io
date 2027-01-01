@@ -15,3 +15,9 @@ The homepage shows 365 days of manually published running totals. It doesn't con
 To update it, edit [`assets/data/running.json`](assets/data/running.json). Set `through` to the last date covered by your log (`YYYY-MM-DD`). Under `days`, add an entry like `"2026-07-12": {"miles": 4.2, "runs": 1}` for each date you want to include, using the total miles and number of runs for that day. Unlisted dates in the window display as zero. Leave `through` as `null` until you have totals to publish.
 
 Publish only dates and totals you're comfortable making public. Don't add activity names, routes, or locations. Remove entries outside the 365-day window and merge the file update into `master` to publish it. The chart doesn't update automatically.
+
+## Website analytics
+
+The public content pages on `https://www.mirraonaq.com` use the shared [GA4 loader](assets/js/analytics.js). It loads the Google tag only after a visitor chooses **Allow analytics** in the footer. That choice is stored in the browser; **Turn off analytics** revokes it and removes the site's Analytics cookies. The old Meeting Copilot URL just redirects and does not record an extra view. New content pages should include the same footer controls and shared script.
+
+Keep enhanced measurement, Google signals, and advertising integrations off in the GA4 property. To compare visits by US state, use a GA4 exploration with **Region** as the row dimension, **Sessions** as the metric, and **Country** filtered to **United States**. The report represents opted-in traffic, not all visitors. After publishing, opt in on the production site and confirm a visit appears in GA4 Realtime.
